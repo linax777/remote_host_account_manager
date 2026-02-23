@@ -3,8 +3,8 @@
 # --- 設定區 ---
 CONFIG_FILE="groups.conf"
 LOG_FILE="account_mgr.log"
-SYMBOLS='!@#$%^&*()'
-DEFAULT_PW_LENGTH=16       
+SYMBOLS='!@#$%^&*+=_-'
+DEFAULT_PW_LENGTH=12    
 
 ## TUI Color, only works for whiptail version >=0.52.13
 export NEWT_COLORS='

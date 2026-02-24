@@ -29,13 +29,13 @@ sudo yum install expect
 ```Plaintext
 Host hostname
     Hostname [IP_ADDRESS]
-    User common_user
+    User 連線帳號
     IdentityFile ~/.ssh/id_rsa
     BatchMode yes  # 對於 SUDO 模式建議開啟
 ```
 
 📂 2. 設定檔說明：groups.conf
-設定檔支援四欄位格式：IP:連線帳號:驗證模式:ROOT密碼
+設定檔支援四欄位格式：IP:被異動的帳號:驗證模式:ROOT密碼
 
 驗證模式說明：
 
@@ -64,8 +64,10 @@ desc = 資料庫主機 (僅能 su - 切換 root)
 
 Bash
 # 限制只有目前的執行者可以讀取設定與腳本
+```bash
 chmod 700 remote_host_account_mgr.sh
 chmod 600 groups.conf
+```
 
 執行工具
 ```bash

@@ -38,6 +38,25 @@ if [[ ! -f "$CONFIG_FILE" ]]; then
     exit 1
 fi
 
+# 檢查檔案權限 (安全性要求)
+get_file_perm() {
+    local perm
+    perm=$(stat -c "%a" "$1" 2>/dev/null || stat -f "%Op" "$1" 2>/dev/null)
+    echo "${perm: -3}"
+}
+
+SCRIPT_PERM=$(get_file_perm "$0")
+if [[ "$SCRIPT_PERM" != "700" ]]; then
+    whiptail --title "權限錯誤" --msgbox "腳本檔案 ($0) 權限不符 (目前為 $SCRIPT_PERM)\n\n基於安全性考量，請在終端機執行以下指令修復:\nchmod 700 $0" 12 70
+    exit 1
+fi
+
+CONFIG_PERM=$(get_file_perm "$CONFIG_FILE")
+if [[ "$CONFIG_PERM" != "600" ]]; then
+    whiptail --title "權限錯誤" --msgbox "設定檔 ($CONFIG_FILE) 權限不符 (目前為 $CONFIG_PERM)\n\n為防止密碼外洩，請在終端機執行以下指令修復:\nchmod 600 $CONFIG_FILE" 12 70
+    exit 1
+fi
+
 command -v expect &> /dev/null || { echo "錯誤: 請先安裝 expect"; exit 1; }
 
 # --- 函式：產生符合 minclass=4 的密碼 ---

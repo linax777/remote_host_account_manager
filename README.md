@@ -17,11 +17,13 @@
 
 Bash
 # Ubuntu / Debian
+```bash
 sudo apt install expect
-
+```
 # CentOS / RHEL
+```bash
 sudo yum install expect
-
+```
 
 ## SSH Config 設定 (~/.ssh/config)
 腳本依賴 SSH Config 來決定連線細節（金鑰、Port、連線使用者）。

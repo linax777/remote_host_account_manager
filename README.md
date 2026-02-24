@@ -53,7 +53,7 @@ desc = 網頁伺服器群組 (具備 sudo 權限)
 
 [Internal_DB]
 desc = 資料庫主機 (僅能 su - 切換 root)
-# 格式：IP:帳號:EXPECT:該台專屬root密碼
+# 格式：IP:被異動的帳號:驗證模式:該台專屬root密碼
 192.168.2.50:db_user:EXPECT:DB_P@ssw0rd_2026
 192.168.2.51:db_user:EXPECT:Secret_Root_999
 ```

@@ -57,7 +57,10 @@ if [[ "$CONFIG_PERM" != "600" ]]; then
     exit 1
 fi
 
-command -v expect &> /dev/null || { echo "錯誤: 請先安裝 expect"; exit 1; }
+if ! command -v expect &> /dev/null; then
+    whiptail --title "警告" --msgbox "尚未安裝 expect 程式。\n\n基於 expect 的控制方式 (驗證模式為 EXPECT) 將會失效\n\
+    但SUDO模式仍可正常運作。" 10 70
+fi
 
 # --- 函式：產生符合 minclass=4 的密碼 ---
 gen_password() {

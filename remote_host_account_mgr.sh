@@ -4,7 +4,9 @@
 CONFIG_FILE="groups.conf"
 LOG_FILE="account_mgr.log"
 SYMBOLS='!@#$%^&*+=-_'
-DEFAULT_PW_LENGTH=8      
+DEFAULT_PW_LENGTH=8
+# GROUP_DEFAULT_SELECTION=ON or OFF
+GROUP_DEFAULT_SELECTION=OFF   
 
 ## TUI Color, only works for whiptail version >=0.52.13
 export NEWT_COLORS='
@@ -111,7 +113,7 @@ while read -r line || [[ -n "$line" ]]; do
     if [[ "$line" =~ ^\[(.*)\]$ ]]; then
         current_group="${BASH_REMATCH[1]}"
     elif [[ "$line" =~ ^desc\ =\ (.*)$ ]] && [[ -n "$current_group" ]]; then
-        menu_options+=("$current_group" "${BASH_REMATCH[1]}" "ON")
+        menu_options+=("$current_group" "${BASH_REMATCH[1]}" "$GROUP_DEFAULT_SELECTION")
     fi
 done < "$CONFIG_FILE"
 

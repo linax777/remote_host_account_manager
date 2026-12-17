@@ -3,7 +3,7 @@
 # --- 設定區 ---
 CONFIG_FILE="groups.conf"
 LOG_FILE="account_mgr.log"
-SYMBOLS='!@#$%^&*+=-_'
+SYMBOLS='!@#%^&*+=-_'
 DEFAULT_PW_LENGTH=8
 # GROUP_DEFAULT_SELECTION=ON or OFF
 GROUP_DEFAULT_SELECTION=OFF   
